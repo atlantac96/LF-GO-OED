@@ -1,0 +1,15 @@
+suppressMessages({library(abc); library(densratio); library(ks); library(truncnorm)})
+set.seed(1)
+th <- cbind(rtruncnorm(1000, 0, 1, 0.4, 0.3), rtruncnorm(1000, 0, 1, 0.4, 0.4))
+ss <- cbind(rnorm(1000), rnorm(1000))
+t0 <- Sys.time(); for (j in 1:10) ch <- abc(ss[j, ], th, ss, method = "rejection", tol = 0.05)
+cat("abc:", as.numeric(difftime(Sys.time(), t0, units = "secs")) / 10, "\n")
+v <- ch$unadj.values
+cat("n accepted:", nrow(v), "\n")
+sg <- 10^seq(-5, 10, length.out = 50); lm <- 10^seq(-5, 10, length.out = 50)
+t0 <- Sys.time(); d <- densratio::densratio(v, th[1:nrow(v), ], method = "RuLSIF", alpha = 0.5, sigma = sg, lambda = lm, verbose = FALSE)
+cat("densratio 2d:", as.numeric(difftime(Sys.time(), t0, units = "secs")), "\n")
+t0 <- Sys.time(); d1 <- densratio::densratio(rnorm(nrow(v)), rnorm(nrow(v)), method = "RuLSIF", alpha = 0.5, sigma = sg, lambda = lm, verbose = FALSE)
+cat("densratio 1d:", as.numeric(difftime(Sys.time(), t0, units = "secs")), "\n")
+t0 <- Sys.time(); for (j in 1:10) { k1 <- kde(v, density = TRUE); p <- predict(k1, x = th[1, , drop = FALSE]) }
+cat("kde:", as.numeric(difftime(Sys.time(), t0, units = "secs")) / 10, "\n")
