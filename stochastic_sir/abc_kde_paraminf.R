@@ -140,14 +140,14 @@ save(ut_matrix, file="utmatrixstochasticsirparaminf_infectedonly.RDa")
 
 stopCluster(cluster)
 library(ggplot2)
-load("utmatrixstochasticsirparaminf_infectedonly.RDa")
+load("/Users/achakrab/Desktop/goaloriented/LF_GO_OED/LF_GO_OED/utmatrixstochasticsirparaminf_infectedobservedonly.RDa")
 mean_row <- rowMeans(ut_matrix, na.rm=TRUE)
 sd_row <- apply(ut_matrix, 1, sd, na.rm=TRUE)
 df <- data.frame(sequence = 1:nrow(ut_matrix), mean = mean_row, sd = sd_row)
-pdf("sirparaminf_infectedonlyabc.pdf", height=4, width=8)
+pdf("sirparaminfinfectedonly.pdf", height=4, width=8)
 ggplot(data=df, aes(x=design, y=mean)) + 
-  labs(x = expression(paste(italic("d"))), 
-       y = bquote(paste(italic(U[z](d)))), 
+  labs(x = bquote(paste(italic(xi))), 
+       y = bquote(paste(italic(U[z](xi)))), 
        color = "") +  theme_minimal() +
   geom_line() + theme(text=element_text(size=30))+
   geom_ribbon(aes(ymin=mean-sd, ymax=mean+sd), alpha = 0.2)

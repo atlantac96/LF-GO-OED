@@ -158,9 +158,9 @@ for(replicate_num in 1:num_replicates){
       library(truncnorm)
       library(abc)
       start<-Sys.time()
-      cv.nn<-cv4abc(cc[,1:2], cc[,3:4], nval=800,
-                    tols=c(0.09,0.1,0.2,0.3,0.4,0.5),
-                    method="neuralnet")
+      #cv.nn<-cv4abc(cc[,1:2], cc[,3:4], nval=800,
+      #              tols=c(0.09,0.1,0.2,0.3,0.4,0.5),
+      #              method="neuralnet")
       stop<- Sys.time()
       timetaken<-stop-start
       
