@@ -140,7 +140,7 @@ save(ut_matrix, file="utmatrixstochasticsirparaminf_infectedonly.RDa")
 
 stopCluster(cluster)
 library(ggplot2)
-load("/Users/achakrab/Desktop/goaloriented/LF_GO_OED/LF_GO_OED/utmatrixstochasticsirparaminf_infectedobservedonly.RDa")
+load("utmatrixstochasticsirparaminf_infectedobservedonly.RDa")
 mean_row <- rowMeans(ut_matrix, na.rm=TRUE)
 sd_row <- apply(ut_matrix, 1, sd, na.rm=TRUE)
 df <- data.frame(sequence = 1:nrow(ut_matrix), mean = mean_row, sd = sd_row)
